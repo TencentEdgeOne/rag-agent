@@ -1,27 +1,4 @@
-"""Shared tagged logger utility.
-
-Also serves as the bootstrap module for SSL trust store injection. Because
-every Python handler in this project imports `_logger` (directly or via
-another private module), this is the single import-chain root that reliably
-runs before any HTTPS connection is opened — including connections issued
-by the EdgeOne `context.store` SDK (KV / object-store list/get).
-
-`truststore.inject_into_ssl()` replaces Python's stdlib SSL context with one
-backed by the OS trust store (macOS Keychain / Windows Cert Store / Linux
-system CA bundle), fixing local-dev `CERTIFICATE_VERIFY_FAILED` errors that
-`SSL_CERT_FILE` and `ssl._create_unverified_context` cannot solve.
-"""
-
-# ── Bootstrap: install OS-backed SSL trust store ────────────────────
-# Must run before any module-level network client is created. Kept silent
-# on failure so that environments without truststore (e.g. older Pythons,
-# constrained sandboxes) still load the logger.
-try:
-    import truststore
-
-    truststore.inject_into_ssl()
-except Exception:
-    pass
+"""Shared tagged logger utility."""
 
 import sys
 from datetime import datetime, timezone
