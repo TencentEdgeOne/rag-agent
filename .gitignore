@@ -6,6 +6,7 @@ venv/
 # Build outputs
 dist/
 build/
+skills-lock.json
 
 # EdgeOne generated/runtime files
 .edgeone/
@@ -38,6 +39,8 @@ pnpm-debug.log*
 
 # Vite
 .vite/
+.agents/
+.claude/
 
 # TypeScript
 *.tsbuildinfo
